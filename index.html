@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Vidyaa 💖</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Poppins', sans-serif;
+        background: linear-gradient(135deg, #ffd6e8, #ff9ecf);
+        height: 100vh;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+    }
+
+    .overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(255, 182, 213, 0.95);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 10;
+    }
+
+    .password-box {
+        background: white;
+        padding: 30px;
+        border-radius: 25px;
+        width: 85%;
+        max-width: 320px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    }
+
+    input {
+        width: 100%;
+        padding: 12px;
+        border-radius: 20px;
+        border: 1px solid #ccc;
+        text-align: center;
+        font-size: 1rem;
+        margin-top: 15px;
+    }
+
+    .card {
+        background: white;
+        padding: 30px 25px;
+        border-radius: 25px;
+        width: 90%;
+        max-width: 360px;
+        box-shadow: 0 15px 35px rgba(255, 105, 180, 0.35);
+        position: relative;
+        z-index: 2;
+    }
+
+    h1 {
+        color: #ff4d88;
+        margin-bottom: 10px;
+    }
+
+    p {
+        color: #555;
+        line-height: 1.6;
+        font-size: 0.95rem;
+    }
+
+    .photos {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+        margin: 15px 0;
+    }
+
+    .photos img {
+        width: 45%;
+        border-radius: 15px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    .btn-group {
+        margin-top: 25px;
+        position: relative;
+        height: 60px;
+    }
+
+    button {
+        border: none;
+        padding: 12px 24px;
+        border-radius: 30px;
+        font-size: 1rem;
+        cursor: pointer;
+    }
+
+    .yes {
+        background: #ff4d88;
+        color: white;
+    }
+
+    .no {
+        background: #ffe1ef;
+        color: #ff4d88;
+        position: absolute;
+    }
+
+    .fall span {
+        position: fixed;
+        top: -20px;
+        animation: fall linear infinite;
+        font-size: 22px;
+        pointer-events: none;
+        opacity: 0.9;
+    }
+
+    @keyframes fall {
+        from { transform: translateY(0); opacity: 1; }
+        to { transform: translateY(110vh); opacity: 0; }
+    }
+
+    .hidden { display: none; }
+</style>
+</head>
+<body>
+
+<!-- PASSWORD PAGE -->
+<div class="overlay" id="lock">
+    <div class="password-box">
+        <h1>Hi Vidyaa 💕</h1>
+        <p>This page is locked 🔐<br>Enter the special date 😉</p>
+        <input type="password" id="password" placeholder="••••••••">
+        <p id="error" style="color:#ff4d88; display:none;">Wrong password 🙃</p>
+    </div>
+</div>
+
+<audio id="song" src="kasih-putih.mp3" loop></audio>
+
+<div class="fall" id="fall"></div>
+
+<!-- MAIN CARD -->
+<div class="card hidden" id="card">
+    <h1>Hi Vidyaa 💖</h1>
+
+    <div class="photos">
+        <img src="foto1.jpg">
+        <img src="foto2.jpg">
+    </div>
+
+    <p>
+        This is simple but honest.<br>
+        Kamu itu someone yang bikin hari aku terasa lebih warm.
+    </p>
+
+    <p><b>Will you be my Valentine?</b> 😌</p>
+
+    <div class="btn-group">
+        <button class="yes" onclick="accept()">Yes 💘</button>
+        <button class="no" id="noBtn">No 🙃</button>
+    </div>
+</div>
+
+<!-- ENDING MESSAGE -->
+<div class="card hidden" id="result">
+    <h1>For You, Vidyaa 💕</h1>
+    <p style="text-align:left">
+        Vidyaa,<br><br>
+
+        I don’t know how to explain this perfectly,<br>
+        but being with you feels like coming home.<br><br>
+
+        Kamu bukan cuma seseorang yang aku suka,<br>
+        tapi someone who makes everything feel calmer, warmer, and real.<br><br>
+
+        I’m not asking for something perfect,<br>
+        I just want something honest.<br><br>
+
+        To laugh together,<br>
+        to grow together,<br>
+        and to choose each other, even on the ordinary days.<br><br>
+
+        Thank you for being you.<br>
+        And if someday you ever doubt yourself,<br>
+        remember this —<br>
+        you’re someone I’m genuinely grateful to have.
+    </p>
+</div>
+
+<script>
+    const PASSWORD = "07-11-2008";
+    const lock = document.getElementById("lock");
+    const input = document.getElementById("password");
+    const error = document.getElementById("error");
+    const song = document.getElementById("song");
+    const noBtn = document.getElementById("noBtn");
+    const fall = document.getElementById("fall");
+
+    input.addEventListener("keyup", () => {
+        if (input.value === PASSWORD) {
+            lock.style.display = "none";
+            document.getElementById("card").classList.remove("hidden");
+            song.play();
+        } else {
+            error.style.display = "block";
+        }
+    });
+
+    noBtn.addEventListener("mouseover", () => {
+        noBtn.style.transform =
+            `translate(${Math.random()*220}px, ${Math.random()*220}px)`;
+    });
+
+    function accept() {
+        document.getElementById("card").classList.add("hidden");
+        document.getElementById("result").classList.remove("hidden");
+    }
+
+    function createFall() {
+        const el = document.createElement("span");
+        const emojis = ["💖","💗","💕","🌸","🌹","🌼"];
+        el.innerHTML = emojis[Math.floor(Math.random()*emojis.length)];
+        el.style.left = Math.random() * 100 + "vw";
+        el.style.animationDuration = (Math.random()*3 + 4) + "s";
+        el.style.fontSize = (Math.random()*10 + 18) + "px";
+        fall.appendChild(el);
+        setTimeout(() => el.remove(), 7000);
+    }
+
+    setInterval(createFall, 250);
+</script>
+
+</body>
+</html>
